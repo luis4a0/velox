@@ -1162,6 +1162,10 @@ struct TranslateFunction {
       if (j < replace.size()) {
         int replaceCharLength = getUtf8CharLength(replace, j);
         replaceChar = std::string(replace.data() + j, replaceCharLength);
+        // Spark uses U+0000 as the deletion marker in the replacement string.
+        if (replaceCharLength == 1 && replaceChar[0] == '\0') {
+          replaceChar.clear();
+        }
         j += replaceCharLength;
       }
       int matchCharLength = getUtf8CharLength(match, i);
